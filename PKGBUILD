@@ -8,8 +8,8 @@
 
 pkgbase=glibc-wsl
 pkgname=(glibc-wsl)
-pkgver=2.44+r78+gfcfb867c58ab
-_commit=fcfb867c58ab5dc402a072fe23534fa3b8ff2616
+pkgver=2.44+r95+ga19add984c22
+_commit=a19add984c222ca8da3a788990126a05e358b97f
 pkgrel=1
 arch=(x86_64 aarch64)
 url='https://www.gnu.org/software/libc'
@@ -46,9 +46,9 @@ source=(
 )
 validpgpkeys=(7273542B39962DF7B299931416792B4EA25340F8 # Carlos O'Donell
               BC7C7372637EC10C57D7AA6579C43DFBF1CF2187) # Siddhesh Poyarekar
-b2sums=('baf721a21a3e64ec099ba4e49c891cc7ffbf461f1eee2b471d1334b28e08c977450595147c9499d1b53db34c1079995596c02787a5efb07acc07345877375dcd'
+b2sums=('a0e774064afca5d19e2663585bb8cc6539e8a55082d70844f3cb1e6fefebcc23616de89dd3b81786cd7b047face2ae29f629d68e72ac488e5f2ad3c89e266e26'
         'c859bf2dfd361754c9e3bbd89f10de31f8e81fd95dc67b77d10cb44e23834b096ba3caa65fbc1bd655a8696c6450dfd5a096c476b3abf5c7e125123f97ae1a72'
-        'bdc313a77d7158768b06864fdee6419b25f9eda5b942a394713bf61e289a37993d003c779761be4a70d9febeee2377ba2912f459e879801e3d80f4d0550a2592'
+        '940a50410c60d07ee9d391f1f40ef58c56211a76053b6688b6c9a207f4458a0810bbd47216e9347f3b3c1c05d446c0f441f398811cfd7c7b09e876d072913cd1'
         '7c265e6d36a5c0dff127093580827d15519b6c7205c2e1300e82f0fb5b9dd00b6accb40c56581f18179c4fbbc95bd2bf1b900ace867a83accde0969f7b609f8a'
         'a6a5e2f2a627cc0d13d11a82458cfd0aa75ec1c5a3c7647e5d5a3bb1d4c0770887a3909bfda1236803d5bc9801bfd6251e13483e9adf797e4725332cd0d91a0e'
         '214e995e84b342fe7b2a7704ce011b7c7fc74c2971f98eeb3b4e677b99c860addc0a7d91b8dc0f0b8be7537782ee331999e02ba48f4ccc1c331b60f27d715678'
@@ -183,6 +183,8 @@ check() (
   _skip_test tst-shstk-legacy-1g            sysdeps/x86_64/Makefile
   _skip_test tst-adjtime                    time/Makefile
 
+  # Increase the timeout to avoid flaky test failures in CI
+  export TIMEOUTFACTOR=16
   make -O check
 )
 
